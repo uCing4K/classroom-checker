@@ -231,14 +231,3 @@ fallback_free(R, X) :-
   Menu 6 memanggil `mgr.all().forEach(System.out::println)`. `println` memanggil `Room.toString()`, yang di dalamnya memanggil method abstrak `getType()`. Pada runtime, objek `LectureRoom` mengembalikan `"Ruang Kelas"` dan `LabRoom` mengembalikan `"Lab (N komputer)"` melalui satu referensi bertipe `Room`.
 * **Soal 3 (Refactoring):**  
   Contoh kuat: pemecahan 1 file menjadi 4 package + penerapan 3 *custom exception* (`DuplicateRoomException extends IllegalStateException`, dll.) + perbaikan `addRoom()` uppercase + `fallback/2` memakai `fallback_walk/3` dengan daftar `Visited`. Tekankan bahwa perilaku eksternal fitur lama (Menu 1–7 dan kontrak `fallback(R, X)`) tetap sama dan terverifikasi lewat **6/6 PASS** di `RoomManagerTest`.
-
----
-
-## 10. Checklist Sebelum Tidur
-
-* Hafal **9 tipe dalam 4 package** (`Bookable`, `Room`, `LectureRoom`, `LabRoom`, `RoomManager`, `Main`, `DuplicateRoomException`, `RoomNotFoundException`, `RoomOccupiedException`) + `RoomManagerTest` (6 unit test).
-* Bisa menjelaskan urutan `catch` (`NumberFormatException` dan 3 custom exception **harus di atas** `IllegalArgumentException | IllegalStateException`).
-* Bisa menulis ulang `free/1`, `suitable/2`, `fallback/2` (dengan `Visited`), dan `fallback_free/2` dari ingatan.
-* Bisa menelusuri `fallback(b12_102, X)` lengkap dengan atom `b12_201`, `b12_202`, `b12_207` sampai `false`.
-* Bisa menjelaskan `filter().sorted().toList()`, `partitioningBy`, dan alasan memilih `LinkedHashMap`.
-* Hafal **3 perbaikan yang sudah diterapkan** dari baseline (multi-file + custom exception + validasi `use`/`Room`/`addRoom` + `fallback` anti-siklus) dan **3 kelemahan tersisa** (`PrologExporter`, `setUsedBy`, `students/2` & `alternative/2` statis / data in-memory).
