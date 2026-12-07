@@ -126,13 +126,29 @@ public class RoomManager implements Bookable {
             w.println("% data.pl - dihasilkan otomatis oleh Java RoomManager");
             w.println("% Sinkronisasi state ruangan Gedung B12 untuk SWI-Prolog");
             w.println();
+
+            w.println("% Fakta daftar ruangan");
             for (Room r : rooms.values()) {
-                String roomAtom = atom(r.getId());
-                w.printf("room(%s).%n", roomAtom);
-                w.printf("capacity(%s, %d).%n", roomAtom, r.getCapacity());
-                w.printf("floor(%s, %d).%n", roomAtom, r.getFloor());
+                w.printf("room(%s).%n", atom(r.getId()));
+            }
+            w.println();
+
+            w.println("% Fakta kapasitas ruangan");
+            for (Room r : rooms.values()) {
+                w.printf("capacity(%s, %d).%n", atom(r.getId()), r.getCapacity());
+            }
+            w.println();
+
+            w.println("% Fakta lantai ruangan");
+            for (Room r : rooms.values()) {
+                w.printf("floor(%s, %d).%n", atom(r.getId()), r.getFloor());
+            }
+            w.println();
+
+            w.println("% Fakta ruangan yang sedang digunakan");
+            for (Room r : rooms.values()) {
                 if (!r.isFree()) {
-                    w.printf("used(%s, %s).%n", roomAtom, atom(r.getUsedBy()));
+                    w.printf("used(%s, %s).%n", atom(r.getId()), atom(r.getUsedBy()));
                 }
             }
         }

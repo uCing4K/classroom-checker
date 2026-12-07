@@ -115,7 +115,8 @@ classDiagram
 * **Rules:**
   * `free(R)` — mengecek ruangan `R` belum terpakai (`\+ used(R, _)`).
   * `suitable(R, C)` *(multi-kondisi)* — ruangan `R` kosong dan kapasitasnya `K >= N` mahasiswa mata kuliah `C`.
-  * `fallback(R, X)` *(rekursif)* — menelusuri rantai ruang pengganti secara transitif jika ruang utama terpakai (`b12_102 -> b12_201 -> b12_202 -> b12_207`).
+  * `fallback(R, X)` *(rekursif + anti-siklus)* — menelusuri rantai ruang pengganti secara transitif dengan daftar `Visited` (`b12_102 -> b12_201 -> b12_202 -> b12_207`).
+  * `fallback_free(R, X)` — menyaring ruang pengganti dari `fallback(R, X)` yang juga berstatus `free(X)`.
 
 ---
 
@@ -177,7 +178,8 @@ classroom-checker/
 ├── .gitignore
 ├── README.md
 ├── docs/
-│   └── HASIL_PENGUJIAN.md
+│   ├── HASIL_PENGUJIAN.md
+│   └── PANDUAN_UAS_SINKRON.md
 ├── prolog/
 │   ├── data.pl                    # Fakta hasil ekspor Java
 │   ├── rules.pl                   # Aturan penalaran free, suitable, fallback

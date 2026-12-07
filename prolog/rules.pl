@@ -3,10 +3,10 @@
 % Jalankan di SWI-Prolog: swipl rules.pl
 % ==============================================================================
 
-% Fakta room/1, capacity/2, floor/2, used/2 dimuat dari data.pl (hasil ekspor Java)
-:- consult('data.pl').
-:- discontiguous used/2.
+% Deklarasi dynamic sebelum consult agar predikat used/2 tetap dikenal
+% meskipun seluruh ruangan kosong (tidak ada fakta used/2 di data.pl).
 :- dynamic used/2.
+:- consult('data.pl').
 
 % ------------------------------------------------------------------------------
 % 1. FAKTA STATIS DOMAIN
@@ -39,12 +39,23 @@ suitable(R, C) :-
     students(C, N),
     K >= N.
 
-% R3 (Rekursif + Base Case): Menelusuri rantai ruang pengganti secara transitif.
-% Base case: ruang pengganti langsung.
-fallback(R, A) :-
-    alternative(R, A).
+% R3 (Rekursif + Base Case + Cycle Guard):
+% Menelusuri rantai ruang pengganti secara transitif dan aman dari siklus.
+fallback(R, X) :-
+    fallback_walk(R, X, [R]).
 
-% Recursive case: R punya pengganti langsung Y, lalu telusuri pengganti Y ke Z.
-fallback(R, Z) :-
+% Base case: ruang pengganti langsung yang belum pernah dikunjungi.
+fallback_walk(R, A, Visited) :-
+    alternative(R, A),
+    \+ memberchk(A, Visited).
+
+% Recursive case: R punya pengganti langsung Y, lalu telusuri dari Y ke Z.
+fallback_walk(R, Z, Visited) :-
     alternative(R, Y),
-    fallback(Y, Z).
+    \+ memberchk(Y, Visited),
+    fallback_walk(Y, Z, [Y|Visited]).
+
+% R4 (Tambahan hasil review): Mencari ruang pengganti yang benar-benar sedang kosong.
+fallback_free(R, X) :-
+    fallback(R, X),
+    free(X).

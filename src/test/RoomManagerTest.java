@@ -124,6 +124,13 @@ public class RoomManagerTest {
         } catch (RoomOccupiedException expected) {
             // Lolos
         }
+
+        try {
+            mgr.use("B12-102", "   ");
+            throw new AssertionError("Seharusnya menolak nama mata kuliah kosong dengan IllegalArgumentException.");
+        } catch (IllegalArgumentException expected) {
+            // Lolos
+        }
     }
 
     private static void testNotFoundAndReleaseRoom() {
